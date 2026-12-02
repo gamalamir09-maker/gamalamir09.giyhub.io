@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Exp 5: Forced Vibration – NASU Lab</title>
+<style>
+:root{--bg:#1B365D;--bg2:#142848;--bd:#4a6a96;--ink:#0f2038;--red:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:#fff;font:15px/1.45 system-ui,"Segoe UI",Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:12px 20px;background:var(--bg2);border-bottom:2px solid var(--bd)}
+header svg{width:84px;height:auto;flex:none}h1{margin:0;font-size:22px}header p{margin:0;color:#b9cbe6;font-size:13px}
+.cred{margin-left:auto;border:1px solid var(--bd);border-radius:10px;padding:6px 12px;font-size:12px;line-height:1.5;background:#ffffff12}.cred span{color:#9fb4d0}
+nav{display:flex;gap:6px;padding:10px 20px 0}nav button,.b{background:var(--bg2);color:#fff;border:1px solid var(--bd);border-radius:8px;padding:7px 13px;font:inherit;cursor:pointer}
+nav button.on{background:#fff;color:var(--bg);font-weight:700}.b:disabled{opacity:.45;cursor:not-allowed}
+main{padding:14px 20px 20px;max-width:1200px;margin:auto}.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:14px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;color:var(--ink);border-radius:12px;padding:14px;border:2px solid var(--bd);margin-bottom:14px}.card h3{margin:0 0 8px;color:var(--bg);font-size:16px}.dk{background:var(--bg2);color:#fff}
+.card .b{background:#e8eef7;color:var(--bg)}.card .b.on{background:var(--bg);color:#fff}.card .b.red{background:var(--red);color:#2a0b0b;font-weight:700}
+input[type=number]{width:105px;padding:5px;border:1px solid var(--bd);border-radius:6px;font:inherit}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.lb{min-width:128px}
+.ok{color:#0a8a4a;font-weight:700}.no{color:#c0392b;font-weight:700}.mut{color:#51627c;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #c8d4e6;padding:3px 6px;text-align:left}
+.wrap{position:relative}canvas{width:100%;height:340px;display:block;border:1px solid var(--bd);border-radius:8px;touch-action:none;cursor:grab}
+#tip{position:absolute;display:none;background:#0f2038;color:#fff;padding:3px 8px;border-radius:6px;font-size:12px;pointer-events:none;white-space:nowrap}
+.mono{font-family:ui-monospace,Menlo,monospace;background:#eef3fa;padding:8px;border-radius:8px;display:block;margin:6px 0;overflow-x:auto;white-space:pre}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin:6px 0}.sw input{appearance:none;-webkit-appearance:none;width:40px;height:22px;border-radius:22px;background:#9fb0c8;position:relative;cursor:pointer;transition:.2s;margin:0}.sw input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.sw input:checked{background:#0a8a4a}.sw input:checked::after{left:21px}
+.tw{overflow-x:auto}footer{text-align:center;padding:14px;border-top:2px solid var(--bd);background:var(--bg2);font-size:13px;color:#cfdcf0}footer b{color:#fff}
+</style></head><body>
+<header><svg viewBox="0 0 120 70" aria-label="NASU"><polygon points="60,2 65,11 55,11" fill="#fff"/><polygon points="55,11 65,11 68,44 52,44" fill="#fff"/><rect x="47" y="44" width="26" height="4" fill="#fff"/><text x="60" y="66" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="17" letter-spacing="5" fill="#fff">NASU</text></svg>
+<div><h1>Exp 5: Forced Vibration</h1><p>Virtual lab · vertical spring–mass–damper driven by a motor</p></div>
+<button class="b" id="inst">⬇ Install App</button><div class="cred"><div><span>Made by:</span> <b>Gamal Amir Gamal</b></div><div><span>Student ID:</span> <b>2610110108</b></div><div><span>Under the supervision of:</span> <b>Dr. Mahmoud Ossaimee</b></div></div></header>
+<nav><button class="on" data-t="lab">Lab</button><button data-t="theory">Theory</button></nav><div id="instmsg" style="display:none;padding:8px 20px 0;color:#b9cbe6;font-size:13px"></div>
+<main>
+<section id="lab" class="tab on"><div class="grid"><div>
+<div class="card dk"><svg id="app" viewBox="0 0 300 470" width="100%"><defs><clipPath id="rc"><rect x="215" y="16" width="36" height="404"/></clipPath></defs>
+<rect x="60" y="14" width="160" height="12" fill="#9fb4d0"/><rect x="215" y="16" width="36" height="404" fill="#f3efe0"/><g clip-path="url(#rc)"><g id="rt"></g></g>
+<rect x="105" y="250" width="50" height="150" fill="#ffffff22" stroke="#9fb4d0" stroke-width="2"/><rect id="fl" x="107" y="262" width="46" height="136" opacity=".55"/>
+<rect id="disc" x="112" width="36" height="6" fill="#d6dfec"/><line id="rod" x1="130" x2="130" stroke="#d6dfec" stroke-width="3"/>
+<path id="sp1" fill="none" stroke="#ffd166" stroke-width="2"/>
+<rect id="mass" x="100" width="60" height="24" rx="3" fill="#cfd8e6" stroke="#fff"/><text x="130" id="mt" fill="#1B365D" font-size="12" text-anchor="middle" font-weight="700"></text>
+<line id="pt" x1="160" x2="214" stroke="#ff6b6b" stroke-width="2"/><polygon id="ptr" fill="#ff6b6b"/>
+<line id="mh" x1="210" x2="254" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="3 2" visibility="hidden"/><line id="ml" x1="210" x2="254" stroke="#4dd8e8" stroke-width="1.5" stroke-dasharray="3 2" visibility="hidden"/>
+<rect x="58" y="412" width="144" height="52" rx="7" fill="#2a4a78" stroke="#9fb4d0" stroke-width="2"/><rect x="66" y="457" width="128" height="5" fill="#142848"/><text x="180" y="428" font-size="8" fill="#9fb4d0" text-anchor="middle">MOTOR</text><circle cx="130" cy="438" r="21" fill="#e8eef7" stroke="#fff" stroke-width="2"/><g id="wh"><circle cx="130" cy="438" r="21" fill="none" stroke="#7d93b5" stroke-width="3"/><line x1="112" x2="148" y1="438" y2="438" stroke="#7d93b5" stroke-width="2"/><line x1="130" x2="130" y1="420" y2="456" stroke="#7d93b5" stroke-width="2"/><circle cx="144" cy="438" r="4" fill="#ff6b6b"/></g><line id="cord" stroke="#d6dfec" stroke-width="2"/><circle cx="130" cy="438" r="4" fill="#1B365D"/>
+<g font-size="10" font-weight="700" text-anchor="middle"><g fill="#fff"><circle cx="186" cy="48" r="8"/><circle cx="262" cy="36" r="8"/><circle cx="78" cy="300" r="8"/><circle cx="40" cy="438" r="8"/><circle id="m3" cx="76" r="8"/></g><g fill="#1B365D"><text x="186" y="52">1</text><text x="262" y="40">2</text><text x="78" y="304">4</text><text x="40" y="442">5</text><text id="m3t" x="76">3</text></g></g></svg>
+<div class="mut" style="color:#b9cbe6">① spring (K) · ② ruler + pointer · ③ mass m · ④ tube of fluid (damping r) · ⑤ motor + cord/pulley</div></div><div class="card dk"><h3 style="color:#fff">Precision ruler (zoom)</h3><div class="row"><button class="b" onclick="zoomR(1.5)">＋</button><button class="b" onclick="zoomR(1/1.5)">－</button><button class="b" onclick="panR(-1)">▲</button><button class="b" onclick="panR(1)">▼</button><button class="b" onclick="Zm=3;Zp=0">Reset</button><span id="pzl" class="mut" style="color:#b9cbe6"></span></div><svg id="pzv" viewBox="0 0 300 260" width="100%" style="touch-action:none;background:#142848;border-radius:8px"><rect x="170" y="0" width="120" height="260" fill="#f3efe0"/><g id="pzg"></g><g id="zp"><rect x="10" y="-14" width="50" height="28" rx="3" fill="#cfd8e6" stroke="#fff"/><text x="35" y="4" font-size="11" text-anchor="middle" fill="#1B365D" font-weight="700">m</text><line x1="60" x2="168" y1="0" y2="0" stroke="#ff6b6b" stroke-width="2"/><polygon points="170,0 160,-5 160,5" fill="#ff6b6b"/></g><line id="zh" x1="150" x2="290" stroke="#ff6b6b" stroke-width="1.5" stroke-dasharray="4 3" visibility="hidden"/><line id="zl" x1="150" x2="290" stroke="#4dd8e8" stroke-width="1.5" stroke-dasharray="4 3" visibility="hidden"/></svg><div class="mut" style="color:#b9cbe6">Centred on the rest position (does not reveal the amplitude). Scroll or use ＋/－ to zoom; use ▲▼ to pan.</div></div></div>
+<div>
+<div class="card"><h3>Pre-lab calibration (type 0 for zero reference)</h3>
+<div class="row"><span class="lb">Step 1 – pulley angle θ (°), pin horizontal = 0:</span><input type="number" id="th" value="50" step="any" onkeydown="ent(event)"><button class="b" onclick="applyCal()">Apply</button><span id="c1"></span></div>
+<div class="row"><span class="lb">Step 2 – ruler zero offset (<span class="uL"></span>), pointer at 0:</span><input type="number" id="of" value="3.4" step="any" onkeydown="ent(event)"><button class="b" onclick="applyCal()">Apply</button><span id="c2"></span></div>
+<div class="mut">Live pointer reading: <b id="ofv"></b> <span class="uL"></span>. When you switch the motor off, the pulley and mass stop where they are and Step 1 updates to that resting angle. Re-calibrate to 0 before the next run.</div></div>
+<div class="card"><h3>Setup &amp; units</h3>
+<div class="row">Unit system: <button class="b on" id="u0" onclick="setU(0)">CGS</button><button class="b" id="u1" onclick="setU(1)">SI</button></div>
+<div class="row"><span class="lb">m (<span class="uM"></span>)</span><input type="number" id="p_m" step="any" onkeydown="ent(event)"><button class="b" onclick="applyP('m')">Apply</button></div>
+<div class="row"><span class="lb">K (<span class="uK"></span>)</span><input type="number" id="p_K" step="any" onkeydown="ent(event)"><button class="b" onclick="applyP('K')">Apply</button></div>
+<div class="row"><span class="lb">b = r (<span class="ub"></span>)</span><input type="number" id="p_r" step="any" onkeydown="ent(event)"><button class="b" onclick="applyP('r')">Apply</button></div>
+<div class="mut">Drive amplitude F₀ is fixed by the lab setup (8,000 dyne = 0.08 N).</div>
+<div class="row">Fluid: <button class="b on" id="fw" onclick="cfg('fluid','water')"></button><button class="b" id="fo" onclick="cfg('fluid','oil')"></button></div>
+
+<div class="row"><span class="lb">Sim speed: <b id="spv">1</b>×</span><input type="range" id="spd" min="0.1" max="3" step="0.05" value="1" oninput="setSp(+this.value)" style="flex:1;min-width:120px"></div><div class="row" id="spb"></div></div>
+<div class="card"><h3>Motor &amp; measurement</h3><fieldset id="p2c" disabled style="border:0;padding:0;margin:0">
+<div class="row"><button class="b" id="mb" onclick="motor(!S.on)">Motor: OFF</button><span id="st2"></span></div>
+<div class="row"><span class="lb">F (Hz):</span><input type="number" id="fs" value="1.75" step="any" onkeydown="ent(event)"><button class="b" onclick="applyF()">Apply F</button><span class="mut">now <b id="fv">1.75</b> Hz</span></div>
+<div class="row" id="presets"></div>
+<label class="sw"><input type="checkbox" checked onchange="S.help=this.checked"> Show measurement helpers (markers &amp; readings)</label><div class="mono" style="white-space:normal">Pointer: <b id="pr"></b> <span class="uL"></span> · Upper marker: <b id="hu">–</b> · Lower marker: <b id="hl">–</b> <span class="uL"></span><br>A<sub>pp</sub> = lower − upper = <b id="app2">–</b> <span class="uL"></span> → <b>A = A<sub>pp</sub>/2</b></div>
+<div class="row"><span class="lb">A (<span class="uL"></span>):</span><input type="number" id="ain" step="any" onkeydown="ent(event)"><button class="b red" onclick="rec2()">Log (F, A)</button></div><div class="mut" id="msg2"></div></fieldset></div></div></div>
+<div class="card"><h3>Data table &amp; resonance graph: A vs F</h3>
+<div class="row"><button class="b" onclick="zoom(.8)">＋</button><button class="b" onclick="zoom(1.25)">－</button><button class="b" onclick="V=null;drawPlot()">Reset view</button><label style="margin:0"><input type="checkbox" id="thc" onchange="render()"> Show theory curve</label><button class="b" onclick="D2=[];V=null;render()">Clear data</button></div>
+<div class="mut">Scroll / pinch to zoom · drag to pan · hover for exact (F, A)</div>
+<div class="wrap"><canvas id="cv"></canvas><div id="tip"></div></div><div id="res" style="margin:8px 0"></div><div class="tw"><table id="tb"></table></div></div><div class="card"><h3>Resonance calculator</h3><div id="rcalc"></div></div></section>
+
+<section id="theory" class="tab"><div class="card"><h3>i) Objectives</h3><ul><li>Study the motion of a mass under the effect of an external force (“motor”).</li><li>Understand the concepts of a mass–spring system.</li><li>Verify the theoretical concept of resonance.</li></ul>
+<h3>ii) Theory &amp; equations</h3>
+<svg viewBox="0 0 520 140" width="100%" style="max-width:560px;display:block"><g stroke="#1B365D" fill="none" stroke-width="2"><circle cx="50" cy="60" r="28" fill="#e8eef7"/><circle cx="68" cy="46" r="4" fill="#e63946"/><path d="M36 38a28 28 0 0 1 28-8" stroke="#e63946"/><line x1="78" y1="60" x2="130" y2="60"/><path d="M130 60h10l8-14 16 28 16-28 16 28 16-28 16 28 16-28 8 14h10"/><rect x="270" y="40" width="80" height="50" fill="#cfd8e6"/><line x1="230" y1="90" x2="440" y2="90" stroke-width="3"/><path d="M240 90l-8 10M270 90l-8 10M300 90l-8 10M330 90l-8 10M360 90l-8 10M390 90l-8 10M420 90l-8 10" stroke-width="1.5"/></g>
+<g font-size="12" fill="#0f2038" text-anchor="middle"><text x="50" y="108">Motor (Ω)</text><text x="104" y="52">Shaft</text><text x="200" y="32">Spring (K)</text><text x="310" y="70" font-weight="700">Body (m)</text><text x="335" y="120">Rough surface / damping (b or r)</text><text x="110" y="14">F = F₀ cos(Ωt)</text></g></svg>
+<p><b>Source force:</b> F = F₀ cos(Ωt), F₀ = maximum force, Ω = angular frequency of the source (Ω = 2πF).</p>
+<span class="mono">x(t) = A cos(Ωt − φ)                 (phase lag −φ)
+v(t) = dx/dt = −AΩ sin(Ωt − φ)
+a(t) = d²x/dt² = −AΩ² cos(Ωt − φ)</span>
+<p><b>Newton’s second law:</b> ΣF = ma, with spring force −Kx and damping force −b·v:</p>
+<span class="mono">F₀ cos(Ωt) − Kx − b·dx/dt = m·d²x/dt²
+m·d²x/dt² + b·dx/dt + K·x = F₀ cos(Ωt)
+
+A = F₀ / √[(K − mΩ²)² + b²Ω²]      tan φ = bΩ / (K − mΩ²)</span>
+<p><b>Resonance</b> (ω₀ = √(K/m), γ = b/2m):</p><span class="mono">Resonance frequency (maximum amplitude):
+ω_res = √(ω₀² − 2γ²)
+f_res = ω_res / 2π = (1/2π)·√(K/m − b²/2m²)
+
+Maximum amplitude:
+A_max = F₀ / (2mγ·√(ω₀² − γ²)) = F₀ / (b·√(ω₀² − γ²))</span>
+<div class="tw"><table><tr><th>Quantity</th><th>SI</th><th>CGS</th><th>Conversion</th></tr>
+<tr><td>Damping b (r)</td><td>N·s/m = kg/s</td><td>dyne·s/cm = g/s</td><td>1 kg/s = 10³ g/s</td></tr>
+<tr><td>Spring constant K</td><td>N/m = kg/s²</td><td>dyne/cm = g/s²</td><td>1 N/m = 10³ dyne/cm</td></tr>
+<tr><td>Force</td><td>N = kg·m/s²</td><td>dyne = g·cm/s²</td><td>1 N = 10⁵ dyne</td></tr><tr><td>Length / mass</td><td>m, kg</td><td>cm, g</td><td>1 m = 100 cm, 1 kg = 1000 g</td></tr></table></div>
+<p class="mut">Simulation sets the pin horizontal (zero force) at the start, so the drive is F₀ sin(Ωt) in the code – the same motion up to a phase shift. Default values: K = 12,000 dyne/cm, m = 100 g, b = 250 (water) / 600 (oil) g/s, F₀ = 8,000 dyne (fixed).</p></div></section>
+</main><footer>Made by: <b>Gamal Amir Gamal</b> · Student ID: <b>2610110108</b> · Under the supervision of: <b>Dr. Mahmoud Ossaimee</b></footer>
+<script>
+const $=id=>document.getElementById(id),PI=Math.PI,SC=8,f2=(v,d=2)=>v.toFixed(d);
+const S={help:true,si:0,theta:50,off:3.4,cal:false,m:100,K:12000,sp:1,fluid:'water',F0:8000,on:false,F:1.75,speed:1,x:0,v:0,phi:0,t:0,tc:0,cmax:-1e9,cmin:1e9,next:2*PI,hi:null,lo:null};
+const R={water:250,oil:600},FAC={L:[1,.01],M:[1,.001],Fo:[1,1e-5],K:[1,.001],b:[1,.001]},UN={L:['cm','m'],M:['g','kg'],Fo:['dyne','N'],K:['dyne/cm (g/s²)','N/m (kg/s²)'],b:['g/s','kg/s (N·s/m)']};
+const fac=k=>FAC[k][S.si],un=k=>UN[k][S.si],dv=(v,k)=>+(v*fac(k)).toPrecision(6),fL=v=>(v*fac('L')).toFixed(S.si?4:2);
+const Kc=()=>S.K*S.sp,rc=()=>R[S.fluid],Tss=()=>4.6*2*S.m/rc();let D2=[],V=null,SER=[],HOV=null,PL=null;const CM={},PAL=['#e63946','#0fb5c9','#e9a100','#5b7cff','#2a9d5c'];
+function ruler(){let t='';for(let k=-12;k<=32;k++){const y=k*SC;t+=`<line x1="215" x2="${215+(k%5?7:14)}" y1="${y}" y2="${y}" stroke="#12263f"/>`;if(k%5==0)t+=`<text x="231" y="${y+3}" font-size="8" fill="#12263f">${S.si?(k/100).toFixed(2):k}</text>`}$('rt').innerHTML=t}
+[1,1.25,1.5,1.75,2,2.25,2.5].forEach(f=>$('presets').innerHTML+=`<button class="b" onclick="setF(${f})">${f}</button>`);
+// physics
+const acc=(x,v,p)=>(S.F0*Math.sin(S.theta*PI/180+p)-Kc()*x-rc()*v)/S.m;
+function step(dt){const w=S.on?2*PI*S.F:0,f=(x,v,p)=>[v,acc(x,v,p)],p=S.phi,x=S.x,v=S.v;
+const a=f(x,v,p),b=f(x+dt/2*a[0],v+dt/2*a[1],p+w*dt/2),c=f(x+dt/2*b[0],v+dt/2*b[1],p+w*dt/2),d=f(x+dt*c[0],v+dt*c[1],p+w*dt);
+S.x+=dt/6*(a[0]+2*b[0]+2*c[0]+d[0]);S.v+=dt/6*(a[1]+2*b[1]+2*c[1]+d[1]);S.t+=dt;
+if(S.on){S.phi+=w*dt;S.cmax=Math.max(S.cmax,S.x);S.cmin=Math.min(S.cmin,S.x);if(S.phi>=S.next){S.hi=S.cmax;S.lo=S.cmin;S.cmax=-1e9;S.cmin=1e9;S.next+=2*PI}}}
+function resetTrk(){S.tc=S.t;S.hi=S.lo=null;S.cmax=-1e9;S.cmin=1e9;S.next=S.phi+2*PI}
+function motor(on){const was=S.on;S.on=on;if(on)resetTrk();else{S.hi=S.lo=null;if(was){S.theta=((S.theta+S.phi*180/PI)%360+360)%360;S.phi=0;$('th').value=+S.theta.toFixed(1);cal()}}$('mb').textContent='Motor: '+(on?'ON':'OFF');$('mb').classList.toggle('on',on)}
+function setF(f){S.F=f;$('fs').value=f;$('fv').textContent=f2(f);if(S.on)resetTrk()}
+function applyF(){const f=parseFloat($('fs').value);if(f>0.05&&f<=10)setF(f);else $('fs').value=S.F}
+function refresh(){for(const k in UN)document.querySelectorAll('.u'+k).forEach(e=>e.textContent=un(k));
+$('p_m').value=dv(S.m,'M');$('p_K').value=dv(S.K,'K');$('p_r').value=dv(rc(),'b');$('of').value=dv(S.off,'L');
+$('fw').textContent='Water (b='+dv(R.water,'b')+' '+un('b').split(' ')[0]+')';$('fo').textContent='Oil (b='+dv(R.oil,'b')+' '+un('b').split(' ')[0]+')'}
+function applyP(k){const v=parseFloat($('p_'+k).value);if(v>0){if(k=='m')S.m=v/fac('M');else if(k=='K')S.K=v/fac('K');else if(k=='r')R[S.fluid]=v/fac('b');if(S.on)resetTrk()}refresh();render()}
+function cfg(k,v){S[k]=v;if(S.on)resetTrk();$('fw').classList.toggle('on',S.fluid=='water');$('fo').classList.toggle('on',S.fluid=='oil');refresh();render()}
+function setU(n){S.si=n;$('u0').classList.toggle('on',!n);$('u1').classList.toggle('on',!!n);ruler();refresh();cal();render()}
+function applyCal(){const a=parseFloat($('th').value),b=parseFloat($('of').value);if(!isNaN(a))S.theta=((a%360)+360)%360;if(!isNaN(b))S.off=b/fac('L');$('th').value=S.theta;refresh();cal()}
+function cal(){const d=Math.min(S.theta%180,180-S.theta%180),o1=d<=2,o2=Math.abs(S.off)<.1&&Math.abs(S.F0*Math.sin(S.theta*PI/180)/Kc())<.1;
+$('c1').innerHTML=o1?'<span class="ok">✓ horizontal</span>':'<span class="no">✗ not horizontal</span>';$('c2').innerHTML=o2?'<span class="ok">✓ zero set</span>':'<span class="no">✗ pointer not at 0</span>';
+S.cal=o1&&o2;$('p2c').disabled=!S.cal;if(!S.cal&&S.on)motor(false)}
+function ent(e){if(e.key!='Enter')return;e.preventDefault();const i=e.target.id;if(i=='th'||i=='of')applyCal();else if(i=='fs')applyF();else if(i=='ain')rec2();else if(i.startsWith('p_'))applyP(i.slice(2))}
+// logging
+const steady=()=>S.on&&S.hi!=null&&S.t-S.tc>Tss(),pkey=()=>[S.m,Kc(),rc(),S.F0].join('|');
+function rec2(){const q=$('msg2');if(!S.on)return q.textContent='Turn the motor on first.';if(!steady())return q.textContent='Transient – amplitude still changing. Wait for steady state.';
+const A=parseFloat($('ain').value)/fac('L'),T=(S.hi-S.lo)/2;if(!(A>0))return q.textContent='Enter A = A_pp/2.';
+if(Math.abs(A-T)>Math.max(.08,.06*T))return q.textContent='Check your reading: A_pp = lower − upper marker, then divide by 2.';
+const k=pkey();D2=D2.filter(d=>!(d.k==k&&Math.abs(d.F-S.F)<.001));D2.push({k,F:S.F,A,m:S.m,K:Kc(),r:rc()});V=null;q.textContent='Logged F = '+f2(S.F)+' Hz, A = '+fL(A)+' '+un('L')+'.';$('ain').value='';render()}
+// drawing
+function spring(xc,y2){let d=`M${xc} 26L${xc} 34`;const n=14,s=(y2-42)/n;for(let i=0;i<n;i++)d+=`L${xc+(i%2?-10:10)} ${34+s*(i+.5)}`;return d+`L${xc} ${y2-8}L${xc} ${y2}`}
+function draw(){const base=140,y=base+S.x*SC,pe=base+12;$('mass').setAttribute('y',y);$('mt').setAttribute('y',y+16);$('mt').textContent=dv(S.m,'M')+' '+un('M');
+$('sp1').setAttribute('d',spring(130,y));
+$('rod').setAttribute('y1',y+24);$('rod').setAttribute('y2',y+140);$('disc').setAttribute('y',y+130);
+const th=S.theta+S.phi*180/PI,px=130+14*Math.cos(th*PI/180),py=438+14*Math.sin(th*PI/180);$('wh').setAttribute('transform',`rotate(${th} 130 438)`);
+for(const[a,b]of[['x1',130],['y1',y+140],['x2',px],['y2',py]])$('cord').setAttribute(a,b);
+$('fl').setAttribute('fill',S.fluid=='water'?'#3b82c4':'#d9a441');$('pt').setAttribute('y1',y+12);$('pt').setAttribute('y2',y+12);$('ptr').setAttribute('points',`212,${y+12} 204,${y+8} 204,${y+16}`);
+$('rt').setAttribute('transform',`translate(0 ${pe+S.off*SC})`);$('m3').setAttribute('cy',y+12);$('m3t').setAttribute('y',y+16);
+const sh=S.hi!=null&&S.help;['mh','ml'].forEach(i=>$(i).setAttribute('visibility',sh?'visible':'hidden'));
+if(sh){for(const[i,v]of[['mh',S.hi],['ml',S.lo]]){$(i).setAttribute('y1',pe+v*SC);$(i).setAttribute('y2',pe+v*SC)}$('hu').textContent=fL(S.lo-S.off);$('hl').textContent=fL(S.hi-S.off);$('app2').textContent=fL(S.hi-S.lo)}else $('hu').textContent=$('hl').textContent=$('app2').textContent='–';
+$('ofv').textContent=fL(S.x-S.off);$('pr').textContent=S.help?fL(S.x-S.off):'–';
+$('st2').innerHTML=!S.on?'<span class="mut">motor off</span>':steady()?'<span class="ok">Steady state ✓ – measure now</span>':`<span class="no">Transient… ${f2(Math.max(0,Tss()-(S.t-S.tc)),1)} s left</span>`}
+let last=performance.now();function loop(n){const dt=Math.min(.05,(n-last)/1000)*S.speed;last=n;const N=Math.max(1,Math.ceil(dt/.002));for(let i=0;i<N;i++)step(dt/N);draw();zdraw();requestAnimationFrame(loop)}
+// analysis
+function peak(p){let i=0;p.forEach((q,j)=>{if(q[1]>p[i][1])i=j});const r={F:p[i][0],A:p[i][1],pt:p[i]};if(i>0&&i<p.length-1){const[x1,y1]=p[i-1],[x2,y2]=p[i],[x3,y3]=p[i+1],n=(x2-x1)**2*(y2-y3)-(x2-x3)**2*(y2-y1),dn=(x2-x1)*(y2-y3)-(x2-x3)*(y2-y1);if(Math.abs(dn)>1e-9)r.F=x2-.5*n/dn}return r}
+function smooth(p){if(p.length<3)return p;const o=[p[0]],n=p.length;for(let i=0;i<n-1;i++){const a=p[Math.max(i-1,0)],b=p[i],e=p[i+1],f=p[Math.min(i+2,n-1)],c1=[b[0]+(e[0]-a[0])/6,b[1]+(e[1]-a[1])/6],c2=[e[0]-(f[0]-b[0])/6,e[1]-(f[1]-b[1])/6];
+for(let s=1;s<=20;s++){const t=s/20,u=1-t;o.push([0,1].map(k=>u*u*u*b[k]+3*u*u*t*c1[k]+3*u*t*t*c2[k]+t*t*t*e[k]))}}return o}
+const lab=e=>`m=${dv(e.m,'M')} ${un('M')}, K=${dv(e.K,'K')}, b=${dv(e.r,'b')}`;
+function build(){const keys=[...new Set(D2.map(d=>d.k))],L=fac('L');
+SER=keys.map(k=>{const es=D2.filter(d=>d.k==k).sort((a,b)=>a.F-b.F),p=es.map(d=>[d.F,d.A]),pk=peak(p);const col=CM[k]||(CM[k]=PAL[Object.keys(CM).length%PAL.length]);
+return{col,cur:k==pkey(),name:lab(es[0]),p:p.map(q=>[q[0],q[1]*L]),poly:smooth(p).map(q=>[q[0],q[1]*L]),pk:[pk.pt[0],pk.pt[1]*L],fr:pk.F,Am:pk.A*L}});
+if($('thc').checked){const fs=D2.map(d=>d.F),lo=fs.length?Math.min(...fs)-.25:1,hi=fs.length?Math.max(...fs)+.25:2.5,poly=[];
+for(let i=0;i<=100;i++){const F=lo+(hi-lo)*i/100,w=2*PI*F;poly.push([F,S.F0/Math.hypot(Kc()-S.m*w*w,rc()*w)*L])}SER.push({th:1,col:'#8aa0bf',poly,name:'Theory (current setup)',p:[]})}}
+function fit(){let x0=1e9,x1=-1e9,y1=0;SER.forEach(s=>s.poly.concat(s.p).forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}));
+if(x0>x1){x0=1;x1=2.5;y1=1}if(x1-x0<.25){const c=(x0+x1)/2;x0=c-.25;x1=c+.25}const p=(x1-x0)*.08;return{x0:x0-p,x1:x1+p,y0:0,y1:y1*1.12||1}}
+function nice(v){const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
+function ticks(a,b){const st=nice((b-a)/6),r=[];for(let t=Math.ceil(a/st-1e-9)*st;t<=b+1e-9;t+=st)r.push(+t.toPrecision(10));return r}
+function drawPlot(){const cv=$('cv'),d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;const c=cv.getContext('2d');c.scale(d,d);c.fillStyle='#fff';c.fillRect(0,0,W,H);
+const v=V||fit(),L=58,T=12,pw=W-L-14,ph=H-T-40,X=x=>L+(x-v.x0)/(v.x1-v.x0)*pw,Y=y=>T+(1-(y-v.y0)/(v.y1-v.y0))*ph;PL={v,L,T,pw,ph,X,Y};
+c.font='11px system-ui';c.fillStyle='#1B365D';c.strokeStyle='#d5deeb';c.lineWidth=1;c.textAlign='right';
+ticks(v.y0,v.y1).forEach(t=>{c.beginPath();c.moveTo(L,Y(t));c.lineTo(L+pw,Y(t));c.stroke();c.fillText(+t.toPrecision(6),L-5,Y(t)+4)});
+c.textAlign='center';ticks(v.x0,v.x1).forEach(t=>{c.beginPath();c.moveTo(X(t),T);c.lineTo(X(t),T+ph);c.stroke();c.fillText(+t.toPrecision(6),X(t),T+ph+14)});
+c.fillText('F (Hz)',L+pw/2,H-6);c.save();c.translate(12,T+ph/2);c.rotate(-PI/2);c.fillText('A ('+un('L')+')',0,0);c.restore();
+c.save();c.beginPath();c.rect(L,T,pw,ph);c.clip();
+SER.forEach((s,i)=>{c.strokeStyle=c.fillStyle=s.col;c.lineWidth=s.cur?2.5:1.8;c.setLineDash(s.th?[5,4]:[]);if(s.poly.length>1){c.beginPath();s.poly.forEach((q,j)=>j?c.lineTo(X(q[0]),Y(q[1])):c.moveTo(X(q[0]),Y(q[1])));c.stroke()}c.setLineDash([]);
+s.p.forEach(q=>{c.beginPath();c.arc(X(q[0]),Y(q[1]),4.5,0,2*PI);c.fill()});
+if(!s.th){const fx=X(s.fr);c.lineWidth=1;c.setLineDash([4,3]);c.beginPath();c.moveTo(fx,T);c.lineTo(fx,T+ph);c.stroke();c.setLineDash([]);c.strokeStyle='#000';c.lineWidth=1.5;c.beginPath();c.arc(X(s.pk[0]),Y(s.pk[1]),9,0,2*PI);c.stroke();
+c.textAlign=fx>L+pw*.6?'right':'left';c.fillText(`A_max = ${+s.Am.toPrecision(4)} ${un('L')}, F_res = ${f2(s.fr)} Hz`,fx+(fx>L+pw*.6?-6:6),T+14+13*i)}});
+if(HOV){c.strokeStyle='#000';c.lineWidth=2;c.beginPath();c.arc(X(HOV[0]),Y(HOV[1]),7,0,2*PI);c.stroke()}c.restore();c.strokeStyle='#1B365D';c.strokeRect(L,T,pw,ph)}
+function zoom(f,px,py){if(!PL)return;const{v,L,T,pw,ph}=PL;px=px??L+pw/2;py=py??T+ph/2;const xm=v.x0+(px-L)/pw*(v.x1-v.x0),ym=v.y0+(1-(py-T)/ph)*(v.y1-v.y0);
+V={x0:xm-(xm-v.x0)*f,x1:xm+(v.x1-xm)*f,y0:ym-(ym-v.y0)*f,y1:ym+(v.y1-ym)*f};drawPlot()}
+function hover(x,y){const{X,Y,L,T,pw,ph}=PL,tip=$('tip');let best=null,bd=12;
+SER.forEach(s=>{const sets=[[s.p,'Data point'],[s.poly,s.th?'Theory':'Curve']];sets.forEach(([pts,lb])=>pts.forEach(q=>{const dd=Math.hypot(X(q[0])-x,Y(q[1])-y);if(dd<bd||(lb=='Data point'&&dd<bd+4)){bd=dd;best=[q,lb]}}))});
+HOV=best?best[0]:null;if(best){tip.style.display='block';tip.textContent=`${best[1]}: F = ${f2(best[0][0],3)} Hz, A = ${+best[0][1].toPrecision(4)} ${un('L')}`;tip.style.left=Math.min(x+12,$('cv').clientWidth-190)+'px';tip.style.top=Math.max(y-30,0)+'px'}else tip.style.display='none';drawPlot()}
+const ptr=new Map();let lastD=0;const cv=$('cv');
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);lastD=0;cv.style.cursor='grabbing'};
+cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);lastD=0;cv.style.cursor='grab'};
+cv.onpointermove=e=>{if(!PL)return;const p=ptr.get(e.pointerId),nx=e.offsetX,ny=e.offsetY;
+if(!p){hover(nx,ny);return}$('tip').style.display='none';HOV=null;
+if(ptr.size==1){const{v,pw,ph}=PL,dx=(nx-p[0])/pw*(v.x1-v.x0),dy=(ny-p[1])/ph*(v.y1-v.y0);V={x0:v.x0-dx,x1:v.x1-dx,y0:v.y0+dy,y1:v.y1+dy};drawPlot()}
+else if(ptr.size==2){const q=[...ptr.entries()].find(([id])=>id!=e.pointerId)[1],d=Math.hypot(nx-q[0],ny-q[1]);if(lastD)zoom(lastD/d,(nx+q[0])/2,(ny+q[1])/2);lastD=d}ptr.set(e.pointerId,[nx,ny])};
+cv.onpointerleave=()=>{if(!ptr.size){HOV=null;$('tip').style.display='none';drawPlot()}};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.15:1/1.15,e.offsetX,e.offsetY)},{passive:false});
+function render(){build();calc();$('res').innerHTML=SER.filter(s=>!s.th).map(s=>`<div style="color:${s.col};font-weight:${s.cur?700:400}">● ${s.name}: A<sub>max</sub> = ${+s.Am.toPrecision(4)} ${un('L')}, F<sub>resonance</sub> ≈ ${f2(s.fr)} Hz (${s.p.length} pts)</div>`).join('')||'<span class="mut">Log (F, A) points to build the curve.</span>';
+$('tb').innerHTML=`<tr><th>Setup</th><th>F (Hz)</th><th>A (${un('L')})</th><th></th></tr>`+D2.map((d,i)=>({d,i})).sort((a,b)=>a.d.k<b.d.k?-1:a.d.k>b.d.k?1:a.d.F-b.d.F).map(({d,i})=>`<tr><td style="color:${CM[d.k]}">${lab(d)}</td><td>${f2(d.F)}</td><td>${+(d.A*fac('L')).toPrecision(4)}</td><td><a href="#" onclick="D2.splice(${i},1);V=null;render();return false">✕</a></td></tr>`).join('');drawPlot()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(e=>e.classList.remove('on'));b.classList.add('on');$(b.dataset.t).classList.add('on');render()});
+function calc(){const s=SER.find(x=>x.cur),n=s?s.p.length:0,L=fac('L'),w0=Math.sqrt(Kc()/S.m),ga=rc()/(2*S.m),w2=w0*w0-2*ga*ga,tf=w2>0?Math.sqrt(w2)/(2*PI):0,ta=S.F0/(rc()*Math.sqrt(w0*w0-ga*ga))*L,u=un('L'),g4=v=>+v.toPrecision(4),pc=(a,b)=>b?((a-b)/b*100).toFixed(1)+' %':'–';
+let h=`<div class="mut">Current setup: ${lab({m:S.m,K:Kc(),r:rc()})} · readings logged: <b>${n}</b> (need ≥ 5)</div>`;
+if(n<5)h+=`<p>Log ${5-n} more (F, A) reading${5-n>1?'s':''} for this setup to compute the experimental resonance.</p><p class="mut">Theory for this setup: F_res = ${f2(tf)} Hz, A_max = ${g4(ta)} ${u}</p>`;
+else h+=`<div class="tw"><table><tr><th>Quantity</th><th>Experimental</th><th>Theoretical</th><th>Difference</th></tr><tr><td>Resonance frequency F_res (Hz)</td><td><b>${f2(s.fr)}</b></td><td>${f2(tf)}</td><td>${pc(s.fr,tf)}</td></tr><tr><td>Maximum amplitude A_max (${u})</td><td><b>${g4(s.Am)}</b></td><td>${g4(ta)}</td><td>${pc(s.Am,ta)}</td></tr></table></div><div class="mut">Experimental: parabolic interpolation around the highest logged A. Theory: ω_res = √(ω₀² − 2γ²), A_max = F₀ / (b·√(ω₀² − γ²)).</div>`;
+$('rcalc').innerHTML=h}
+[0.1,0.25,0.5,1,2,3].forEach(v=>$('spb').innerHTML+=`<button class="b" onclick="setSp(${v})">${v}×</button>`);function setSp(v){S.speed=v;$('spd').value=v;$('spv').textContent=v}
+let Zm=3,Zp=0,ZK='';const zc=()=>S.F0*Math.sin(S.theta*PI/180)/Kc()-S.off+Zp;
+function zoomR(f){Zm=Math.min(16,Math.max(1,Zm*f))}function panR(d){Zp+=d/Zm*3}
+$('pzv').addEventListener('wheel',e=>{e.preventDefault();zoomR(e.deltaY>0?1/1.15:1.15)},{passive:false});
+function zr(){const p=12*Zm,c=zc(),h=130/p,fine=p>=30;let t='';
+for(let k=Math.floor((c-h)*10);k<=Math.ceil((c+h)*10);k++){const y=130+(k/10-c)*p,cm=k%10==0;if(!fine&&!cm)continue;const L=cm?22:k%5==0?15:9;t+=`<line x1="170" x2="${170+L}" y1="${y}" y2="${y}" stroke="#12263f" stroke-width="${cm?1.4:.8}"/>`;
+if(cm&&(fine||p>=18||(k/10)%5==0))t+=`<text x="198" y="${y+4}" font-size="11" fill="#12263f">${S.si?(k/1000).toFixed(2):k/10}</text>`}
+$('pzg').innerHTML=t;$('pzl').textContent=`${Zm.toFixed(1)}× · ${fine?'1 division = 1 mm':'1 division = 1 cm'} · labels in ${un('L')}`}
+function zdraw(){const key=[Zm,Zp,S.si,zc().toFixed(3)].join();if(key!=ZK){ZK=key;zr()}const p=12*Zm,c=zc(),Y=r=>130+(r-c)*p;$('zp').setAttribute('transform',`translate(0 ${Y(S.x-S.off)})`);
+const sh=S.hi!=null&&S.help;for(const[i,v]of[['zh',S.hi],['zl',S.lo]]){const y=Y((v??0)-S.off);$(i).setAttribute('visibility',sh?'visible':'hidden');$(i).setAttribute('y1',y);$(i).setAttribute('y2',y)}}
+let DP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e});addEventListener('appinstalled',()=>{$('inst').style.display='none'});
+$('inst').onclick=async()=>{if(DP){DP.prompt();await DP.userChoice;DP=null;return}const m=$('instmsg');m.style.display='block';m.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'iPhone/iPad: tap Share → “Add to Home Screen”.':'Use your browser’s install option (install icon in the address bar on Chrome/Edge, or menu → “Install app” / “Add to Home screen”). Installing works from the hosted PWA copy (the downloadable app package).'};
+if(matchMedia('(display-mode: standalone)').matches)$('inst').style.display='none';
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+addEventListener('resize',render);ruler();refresh();cal();render();requestAnimationFrame(loop);
+</script></body></html>
